@@ -3,7 +3,7 @@ import { Hero } from "@/components/Hero";
 import { SignalCard, type Signal } from "@/components/SignalCard";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BarChart, Activity, Shield, Zap } from "lucide-react";
+import { BarChart, Activity, Shield, Zap, TrendingUp } from "lucide-react";
 
 // Mock Data
 const SIGNALS: Signal[] = [
