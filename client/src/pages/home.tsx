@@ -1,67 +1,69 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { LiveTicker } from "@/components/LiveTicker";
 import { SignalCard, type Signal } from "@/components/SignalCard";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BarChart, Activity, Shield, Zap, TrendingUp } from "lucide-react";
 
-// Mock Data
+// Mock Data updated to Real Market Prices (Nov 2025)
+// XAUUSD ~4158, GBPUSD ~1.3250, EURUSD ~1.1600
 const SIGNALS: Signal[] = [
   {
     id: "1",
     pair: "XAUUSD",
     type: "SELL",
-    entry: 2045.50,
-    sl: 2052.00,
-    tp1: 2042.00,
-    tp2: 2038.00,
-    tp3: 2030.00,
-    status: "HIT_TP2",
+    entry: 4162.50,
+    sl: 4170.00,
+    tp1: 4155.00,
+    tp2: 4148.00,
+    tp3: 4140.00,
+    status: "HIT_TP1",
     timestamp: "Hari Ini, 14:30 WIB",
     isPremium: true,
-    notes: "Rejection di area supply H4, potensi drop ke support daily."
+    notes: "Rejection di area supply H4 4165, potensi koreksi ke support daily."
   },
   {
     id: "2",
     pair: "GBPUSD",
     type: "BUY",
-    entry: 1.26500,
-    sl: 1.26200,
-    tp1: 1.26800,
-    tp2: 1.27100,
-    tp3: 1.27500,
+    entry: 1.32450,
+    sl: 1.32150,
+    tp1: 1.32750,
+    tp2: 1.33000,
+    tp3: 1.33500,
     status: "ACTIVE",
     timestamp: "Hari Ini, 10:15 WIB",
     isPremium: false,
-    notes: "Breakout structure di M15, retest demand zone."
+    notes: "Breakout structure di M15, retest demand zone 1.3240."
   },
   {
     id: "3",
     pair: "XAUUSD",
     type: "BUY",
-    entry: 2020.00,
-    sl: 2015.00,
-    tp1: 2025.00,
-    tp2: 2030.00,
-    tp3: 2035.00,
+    entry: 4130.00,
+    sl: 4120.00,
+    tp1: 4140.00,
+    tp2: 4150.00,
+    tp3: 4160.00,
     status: "HIT_TP3",
     timestamp: "Kemarin, 20:00 WIB",
     isPremium: true,
-    notes: "News impact CPI positif, momentum bullish kuat."
+    notes: "News impact CPI positif, momentum bullish kuat dari support 4125."
   },
   {
     id: "4",
     pair: "EURUSD",
     type: "SELL",
-    entry: 1.08500,
-    sl: 1.08800,
-    tp1: 1.08200,
-    tp2: 1.07900,
-    tp3: 1.07500,
+    entry: 1.16200,
+    sl: 1.16500,
+    tp1: 1.15900,
+    tp2: 1.15600,
+    tp3: 1.15200,
     status: "HIT_SL",
     timestamp: "Kemarin, 15:45 WIB",
     isPremium: false,
-    notes: "Fakeout di resistance, namun trend berbalik."
+    notes: "Fakeout di resistance, namun trend berbalik arah."
   }
 ];
 
@@ -69,6 +71,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/30">
       <Navbar />
+      <LiveTicker />
       
       <main>
         <Hero />
