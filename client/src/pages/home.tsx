@@ -3,73 +3,27 @@ import { Hero } from "@/components/Hero";
 import { TradingViewTicker } from "@/components/TradingViewTicker";
 import { TradingViewAnalysis } from "@/components/TradingViewAnalysis";
 import { TradingViewChart } from "@/components/TradingViewChart";
-import { SignalCard, type Signal } from "@/components/SignalCard";
+import { SignalCard } from "@/components/SignalCard";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BarChart, Activity, Shield, Zap, TrendingUp } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { Skeleton } from "@/components/ui/skeleton";
 
-// Mock Data updated to Real Market Prices (Nov 2025)
-// XAUUSD ~4158, GBPUSD ~1.3250, EURUSD ~1.1600
-const SIGNALS: Signal[] = [
-  {
-    id: "1",
-    pair: "XAUUSD",
-    type: "SELL",
-    entry: 4162.50,
-    sl: 4170.00,
-    tp1: 4155.00,
-    tp2: 4148.00,
-    tp3: 4140.00,
-    status: "HIT_TP1",
-    timestamp: "Hari Ini, 14:30 WIB",
-    isPremium: true,
-    notes: "Rejection di area supply H4 4165, potensi koreksi ke support daily."
-  },
-  {
-    id: "2",
-    pair: "GBPUSD",
-    type: "BUY",
-    entry: 1.32450,
-    sl: 1.32150,
-    tp1: 1.32750,
-    tp2: 1.33000,
-    tp3: 1.33500,
-    status: "ACTIVE",
-    timestamp: "Hari Ini, 10:15 WIB",
-    isPremium: false,
-    notes: "Breakout structure di M15, retest demand zone 1.3240."
-  },
-  {
-    id: "3",
-    pair: "XAUUSD",
-    type: "BUY",
-    entry: 4130.00,
-    sl: 4120.00,
-    tp1: 4140.00,
-    tp2: 4150.00,
-    tp3: 4160.00,
-    status: "HIT_TP3",
-    timestamp: "Kemarin, 20:00 WIB",
-    isPremium: true,
-    notes: "News impact CPI positif, momentum bullish kuat dari support 4125."
-  },
-  {
-    id: "4",
-    pair: "EURUSD",
-    type: "SELL",
-    entry: 1.16200,
-    sl: 1.16500,
-    tp1: 1.15900,
-    tp2: 1.15600,
-    tp3: 1.15200,
-    status: "HIT_SL",
-    timestamp: "Kemarin, 15:45 WIB",
-    isPremium: false,
-    notes: "Fakeout di resistance, namun trend berbalik arah."
+async function fetchSignals() {
+  const response = await fetch("/api/signals");
+  if (!response.ok) {
+    throw new Error("Failed to fetch signals");
   }
-];
+  return response.json();
+}
 
 export default function Home() {
+  const { data: signals, isLoading } = useQuery({
+    queryKey: ["signals"],
+    queryFn: fetchSignals,
+  });
+
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/30">
       <Navbar />
@@ -136,11 +90,29 @@ export default function Home() {
             </Tabs>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {SIGNALS.map((signal) => (
-              <SignalCard key={signal.id} signal={signal} />
-            ))}
-          </div>
+          {isLoading ? (
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {[1, 2, 3, 4].map((i) => (
+                <Skeleton key={i} className="h-[400px] rounded-lg" />
+              ))}
+            </div>
+          ) : (
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {signals?.map((signal: any) => (
+                <SignalCard 
+                  key={signal.id} 
+                  signal={{
+                    ...signal,
+                    timestamp: new Date(signal.createdAt).toLocaleString('id-ID', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    }),
+                    isPremium: false
+                  }} 
+                />
+              ))}
+            </div>
+          )}
         </section>
 
         {/* Ad Space */}
