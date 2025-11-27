@@ -60,16 +60,14 @@ export function initScheduler() {
     console.log("[Scheduler] Running daily signal generation...");
     
     try {
-      // Generate 3-5 new signals per day
-      const count = Math.floor(Math.random() * 3) + 3;
-      
-      for (let i = 0; i < count; i++) {
+      // Generate 1 signal for each pair (10 pairs total = 10 signals per day)
+      for (const pair of PAIRS) {
         const signal = generateRandomSignal();
         await storage.createSignal(signal);
         console.log(`[Scheduler] Created signal: ${signal.pair} ${signal.type}`);
       }
       
-      console.log(`[Scheduler] Generated ${count} new signals`);
+      console.log(`[Scheduler] Generated ${PAIRS.length} new signals for all pairs`);
     } catch (error) {
       console.error("[Scheduler] Error generating signals:", error);
     }
