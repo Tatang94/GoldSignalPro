@@ -49,11 +49,6 @@ export function SignalCard({ signal }: SignalCardProps) {
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
               <h3 className="font-display text-xl font-bold text-foreground">{signal.pair}</h3>
-              {signal.isPremium && (
-                <Badge variant="secondary" className="bg-gradient-to-r from-amber-500/20 to-yellow-500/20 text-amber-400 border-amber-500/30 text-[10px] px-1.5 py-0">
-                  VIP
-                </Badge>
-              )}
             </div>
             <span className="text-xs text-muted-foreground font-mono">{signal.timestamp}</span>
           </div>

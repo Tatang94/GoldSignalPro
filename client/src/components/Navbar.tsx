@@ -37,9 +37,6 @@ export function Navbar() {
               {link.name}
             </a>
           ))}
-          <Button variant="default" className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold">
-            Join Telegram
-          </Button>
         </div>
 
         {/* Mobile Nav */}
@@ -62,9 +59,6 @@ export function Navbar() {
                     {link.name}
                   </a>
                 ))}
-                <Button className="w-full bg-primary text-primary-foreground font-bold">
-                  Join Telegram
-                </Button>
               </div>
             </SheetContent>
           </Sheet>

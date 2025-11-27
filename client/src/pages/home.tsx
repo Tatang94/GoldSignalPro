@@ -123,7 +123,7 @@ export default function Home() {
         <section id="signals" className="container mx-auto px-4 py-12">
           <div className="mb-12 flex flex-col items-center justify-between gap-4 md:flex-row">
             <div>
-              <h2 className="mb-2 font-display text-3xl font-bold">Sinyal Premium</h2>
+              <h2 className="mb-2 font-display text-3xl font-bold">Sinyal Gratis</h2>
               <p className="text-muted-foreground">Setup high probability dengan Risk:Reward terjaga.</p>
             </div>
             
@@ -143,22 +143,12 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Pricing/Join CTA */}
-        <section id="pricing" className="relative overflow-hidden bg-primary py-20">
-          <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] mix-blend-multiply"></div>
-          <div className="container relative z-10 mx-auto px-4 text-center">
-            <h2 className="mb-6 font-display text-4xl font-bold text-primary-foreground">
-              Mulai Trading dengan Percaya Diri
-            </h2>
-            <p className="mb-8 mx-auto max-w-2xl text-primary-foreground/80 text-lg">
-              Jangan biarkan emosi menguasai trading Anda. Ikuti rencana trading yang sudah teruji dan hasilkan profit konsisten bersama komunitas kami.
-            </p>
-            <button className="rounded-full bg-background px-8 py-4 font-display text-lg font-bold text-primary shadow-xl transition-transform hover:scale-105 hover:shadow-2xl">
-              Gabung Premium Sekarang
-            </button>
-            <p className="mt-4 text-sm text-primary-foreground/60">
-              *Disclaimer: Trading Forex & Gold memiliki risiko tinggi. Pastikan Anda memahami risiko sebelum memulai.
-            </p>
+        {/* Ad Space */}
+        <section className="bg-card/50 py-8 border-y border-white/5 backdrop-blur-sm">
+          <div className="container mx-auto px-4 flex justify-center">
+            <div className="w-full max-w-3xl h-32 rounded-lg border border-dashed border-white/20 bg-white/5 flex items-center justify-center text-muted-foreground text-sm">
+              Space Iklan (728x90)
+            </div>
           </div>
         </section>
 

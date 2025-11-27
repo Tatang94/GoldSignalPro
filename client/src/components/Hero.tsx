@@ -46,9 +46,6 @@ export function Hero() {
               <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-base h-12 px-8">
                 Lihat Sinyal Hari Ini
               </Button>
-              <Button size="lg" variant="outline" className="border-white/20 bg-white/5 text-foreground hover:bg-white/10 font-medium text-base h-12 px-8">
-                Gabung Telegram Gratis
-              </Button>
             </div>
 
             <div className="mt-12 grid grid-cols-3 gap-6 border-t border-white/10 pt-8">
