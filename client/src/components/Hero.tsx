@@ -1,18 +1,12 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ChevronRight, TrendingUp, ShieldCheck, Users } from "lucide-react";
-import heroBg from "@assets/generated_images/dark_financial_trading_background_with_candlestick_patterns.png";
 
 export function Hero() {
   return (
     <section className="relative min-h-[80vh] overflow-hidden flex items-center">
-      {/* Background Image */}
+      {/* Background Gradient */}
       <div className="absolute inset-0 z-0">
-        <img 
-          src={heroBg} 
-          alt="Trading Background" 
-          className="h-full w-full object-cover opacity-20"
-        />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
       </div>
