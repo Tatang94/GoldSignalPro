@@ -179,11 +179,11 @@ export default function Home() {
                     <TrendingUp className="h-5 w-5" />
                   </div>
                   <span className="font-display text-xl font-bold tracking-tight text-foreground">
-                    GoldFX<span className="text-primary">Pro</span>
+                    WARUNG SIGNAL <span className="text-primary">FX</span>
                   </span>
                 </div>
                 <p className="max-w-xs text-sm text-muted-foreground">
-                  Platform sinyal trading terpercaya di Indonesia dengan analisa teknikal mendalam dan transparansi hasil.
+                  Warung sinyal trading terpercaya di Indonesia dengan analisa teknikal mendalam dan transparansi hasil.
                 </p>
               </div>
               
@@ -207,7 +207,7 @@ export default function Home() {
               </div>
             </div>
             <div className="mt-12 border-t border-white/5 pt-8 text-center text-xs text-muted-foreground">
-              © 2025 GoldFX Pro. All rights reserved.
+              © 2025 WARUNG SIGNAL FX. All rights reserved.
             </div>
           </div>
         </footer>

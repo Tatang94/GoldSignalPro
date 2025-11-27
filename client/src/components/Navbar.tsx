@@ -22,7 +22,7 @@ export function Navbar() {
             <TrendingUp className="h-5 w-5" />
           </div>
           <span className="font-display text-xl font-bold tracking-tight text-foreground">
-            GoldFX<span className="text-primary">Pro</span>
+            WARUNG SIGNAL <span className="text-primary">FX</span>
           </span>
         </div>
 
