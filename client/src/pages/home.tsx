@@ -154,9 +154,18 @@ export default function Home() {
         {/* Ad Space */}
         <section className="bg-card/50 py-8 border-y border-white/5 backdrop-blur-sm">
           <div className="container mx-auto px-4 flex justify-center">
-            <div className="w-full max-w-3xl h-32 rounded-lg border border-dashed border-white/20 bg-white/5 flex items-center justify-center text-muted-foreground text-sm">
-              Space Iklan (728x90)
-            </div>
+            <a 
+              href="https://one.exnessonelink.com/a/1xqj46kxlv" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="w-full max-w-3xl rounded-lg border border-primary/50 bg-gradient-to-r from-primary/20 to-primary/10 hover:from-primary/30 hover:to-primary/20 transition-all duration-300 flex items-center justify-center text-foreground font-bold text-lg py-8 group"
+              data-testid="link-trading-signup"
+            >
+              <div className="text-center space-y-2">
+                <div className="text-primary group-hover:text-primary/80 transition-colors">✨ Daftar Sekarang ✨</div>
+                <div className="text-base text-muted-foreground group-hover:text-foreground transition-colors">Daftar untuk dapat rabat</div>
+              </div>
+            </a>
           </div>
         </section>
 
