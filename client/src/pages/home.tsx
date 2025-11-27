@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { TradingViewTicker } from "@/components/TradingViewTicker";
@@ -32,10 +33,20 @@ async function fetchSignals() {
 }
 
 export default function Home() {
+  const [category, setCategory] = useState("all");
   const { data: signals, isLoading } = useQuery({
     queryKey: ["signals"],
     queryFn: fetchSignals,
   });
+
+  const filteredSignals = signals?.filter((signal: any) => {
+    if (category === "gold") {
+      return signal.pair === "XAUUSD";
+    } else if (category === "forex") {
+      return signal.pair !== "XAUUSD";
+    }
+    return true;
+  }) || [];
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/30">
@@ -98,13 +109,11 @@ export default function Home() {
 
         {/* Live Signals Section */}
         <section id="signals" className="container mx-auto px-4 py-12">
-          <div className="mb-12 flex flex-col items-center justify-between gap-4 md:flex-row">
-            <div>
-              <h2 className="mb-2 font-display text-3xl font-bold">Sinyal Gratis</h2>
-              <p className="text-muted-foreground">Setup high probability dengan Risk:Reward terjaga.</p>
-            </div>
+          <div className="mb-8">
+            <h2 className="mb-2 font-display text-3xl font-bold">Sinyal Gratis</h2>
+            <p className="text-muted-foreground mb-6">Setup high probability dengan Risk:Reward terjaga.</p>
             
-            <Tabs defaultValue="all" className="w-full md:w-auto">
+            <Tabs value={category} onValueChange={setCategory} className="w-full">
               <TabsList className="grid w-full grid-cols-3 bg-card border border-white/10">
                 <TabsTrigger value="all">Semua</TabsTrigger>
                 <TabsTrigger value="gold">Gold (XAU)</TabsTrigger>
@@ -119,9 +128,9 @@ export default function Home() {
                 <Skeleton key={i} className="h-[400px] rounded-lg" />
               ))}
             </div>
-          ) : (
+          ) : filteredSignals.length > 0 ? (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {signals?.map((signal: any) => (
+              {filteredSignals.map((signal: any) => (
                 <SignalCard 
                   key={signal.id} 
                   signal={{
@@ -134,6 +143,10 @@ export default function Home() {
                   }} 
                 />
               ))}
+            </div>
+          ) : (
+            <div className="text-center py-12">
+              <p className="text-muted-foreground">Tidak ada sinyal untuk kategori ini.</p>
             </div>
           )}
         </section>
