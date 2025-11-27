@@ -10,6 +10,19 @@ import { BarChart, Activity, Shield, Zap, TrendingUp } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Skeleton } from "@/components/ui/skeleton";
 
+const PAIRS = [
+  { symbol: "OANDA:XAUUSD", label: "Gold (XAU/USD)" },
+  { symbol: "FX:EURUSD", label: "EUR/USD" },
+  { symbol: "FX:GBPUSD", label: "GBP/USD" },
+  { symbol: "FX:USDJPY", label: "USD/JPY" },
+  { symbol: "FX:AUDUSD", label: "AUD/USD" },
+  { symbol: "FX:NZDUSD", label: "NZD/USD" },
+  { symbol: "FX:USDCAD", label: "USD/CAD" },
+  { symbol: "FX:EURJPY", label: "EUR/JPY" },
+  { symbol: "FX:GBPJPY", label: "GBP/JPY" },
+  { symbol: "FX:EURGBP", label: "EUR/GBP" },
+];
+
 async function fetchSignals() {
   const response = await fetch("/api/signals");
   if (!response.ok) {
@@ -56,20 +69,30 @@ export default function Home() {
 
         {/* Market Analysis & Chart Section */}
         <section className="container mx-auto px-4 py-12">
-          <div className="mb-8 flex flex-col items-center justify-between gap-4 md:flex-row">
-            <div>
-              <h2 className="font-display text-2xl font-bold">Analisa Teknikal & Chart</h2>
-              <p className="text-muted-foreground">Data real-time langsung dari market global.</p>
-            </div>
+          <div className="mb-8">
+            <h2 className="font-display text-2xl font-bold">Analisa Teknikal & Chart</h2>
+            <p className="text-muted-foreground">Data real-time langsung dari market global.</p>
           </div>
           
-          <div className="grid gap-6 md:grid-cols-3">
-            <div className="md:col-span-2 rounded-xl border border-white/10 bg-card/30 p-4 backdrop-blur-sm overflow-hidden">
+          <div className="grid gap-6 mb-12">
+            <div className="rounded-xl border border-white/10 bg-card/30 p-4 backdrop-blur-sm overflow-hidden">
                <TradingViewChart />
             </div>
-            <div className="h-[400px] rounded-xl border border-white/10 bg-card/30 overflow-hidden">
-               <TradingViewAnalysis symbol="OANDA:XAUUSD" />
-            </div>
+          </div>
+
+          {/* Speedometer Grid */}
+          <div className="mb-8">
+            <h3 className="font-display text-lg font-bold mb-4">Technical Analysis - Semua Pair</h3>
+          </div>
+          <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {PAIRS.map((pair) => (
+              <div key={pair.symbol} className="h-[300px] rounded-lg border border-white/10 bg-card/30 overflow-hidden">
+                <div className="p-3 pb-0">
+                  <h4 className="text-sm font-bold text-foreground">{pair.label}</h4>
+                </div>
+                <TradingViewAnalysis symbol={pair.symbol} height={260} />
+              </div>
+            ))}
           </div>
         </section>
 
