@@ -1,6 +1,8 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { LiveTicker } from "@/components/LiveTicker";
+import { TradingViewTicker } from "@/components/TradingViewTicker";
+import { TradingViewAnalysis } from "@/components/TradingViewAnalysis";
+import { TradingViewChart } from "@/components/TradingViewChart";
 import { SignalCard, type Signal } from "@/components/SignalCard";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -71,7 +73,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/30">
       <Navbar />
-      <LiveTicker />
+      <TradingViewTicker />
       
       <main>
         <Hero />
@@ -98,12 +100,31 @@ export default function Home() {
           </div>
         </div>
 
+        {/* Market Analysis & Chart Section */}
+        <section className="container mx-auto px-4 py-12">
+          <div className="mb-8 flex flex-col items-center justify-between gap-4 md:flex-row">
+            <div>
+              <h2 className="font-display text-2xl font-bold">Analisa Teknikal & Chart</h2>
+              <p className="text-muted-foreground">Data real-time langsung dari market global.</p>
+            </div>
+          </div>
+          
+          <div className="grid gap-6 md:grid-cols-3">
+            <div className="md:col-span-2 rounded-xl border border-white/10 bg-card/30 p-4 backdrop-blur-sm overflow-hidden">
+               <TradingViewChart />
+            </div>
+            <div className="h-[400px] rounded-xl border border-white/10 bg-card/30 overflow-hidden">
+               <TradingViewAnalysis symbol="OANDA:XAUUSD" />
+            </div>
+          </div>
+        </section>
+
         {/* Live Signals Section */}
-        <section id="signals" className="container mx-auto px-4 py-20">
+        <section id="signals" className="container mx-auto px-4 py-12">
           <div className="mb-12 flex flex-col items-center justify-between gap-4 md:flex-row">
             <div>
-              <h2 className="mb-2 font-display text-3xl font-bold">Sinyal Live Market</h2>
-              <p className="text-muted-foreground">Pantau peluang trading terbaru hari ini.</p>
+              <h2 className="mb-2 font-display text-3xl font-bold">Sinyal Premium</h2>
+              <p className="text-muted-foreground">Setup high probability dengan Risk:Reward terjaga.</p>
             </div>
             
             <Tabs defaultValue="all" className="w-full md:w-auto">
